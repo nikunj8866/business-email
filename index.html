@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business Email Pro: only real, reachable business leads</title>
+<meta name="description" content="Business Email Pro for Contact Form 7 and WPForms: catch mistyped and made-up email domains, accept personal addresses in soft mode, and keep the blocked list up to date every week.">
+<style>
+:root {
+	--ink: #1d2327;
+	--muted: #50575e;
+	--line: #dcdcde;
+	--soft: #f6f7f7;
+	--brand: #2b5cd9;
+	--brand-dark: #1e46ad;
+	--ok: #1a7f37;
+	--bad: #b32d2e;
+	--radius: 10px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+	margin: 0;
+	font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	color: var(--ink);
+	background: #fff;
+}
+a { color: var(--brand); }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+header.top { border-bottom: 1px solid var(--line); }
+header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.logo { font-weight: 700; color: var(--ink); text-decoration: none; }
+.logo span { color: var(--brand); }
+nav a { margin-left: 24px; color: var(--muted); text-decoration: none; font-size: 15px; }
+nav a:hover { color: var(--ink); }
+
+.hero { padding: 72px 0 56px; }
+.hero .wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center; }
+.eyebrow { font-size: 14px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--brand); margin: 0 0 12px; }
+h1 { font-size: 46px; line-height: 1.12; margin: 0 0 20px; letter-spacing: -.02em; }
+h2 { font-size: 32px; line-height: 1.2; margin: 0 0 12px; letter-spacing: -.01em; }
+h3 { font-size: 19px; margin: 0 0 8px; }
+.lead { font-size: 20px; color: var(--muted); margin: 0 0 28px; }
+.btn {
+	display: inline-block; padding: 13px 22px; border-radius: 8px; font-weight: 600; text-decoration: none;
+	background: var(--brand); color: #fff; border: 2px solid var(--brand);
+}
+.btn:hover { background: var(--brand-dark); border-color: var(--brand-dark); }
+.btn.ghost { background: #fff; color: var(--brand); }
+.btn.ghost:hover { background: var(--soft); }
+.actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.works { margin-top: 20px; font-size: 15px; color: var(--muted); }
+
+/* Form mock-ups */
+.demo { display: grid; gap: 16px; }
+.field {
+	background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px;
+	box-shadow: 0 1px 2px rgba(0,0,0,.04);
+}
+.field label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+.input { border: 1px solid #8c8f94; border-radius: 6px; padding: 9px 12px; font-size: 16px; background: #fff; font-family: inherit; }
+.field.bad .input { border-color: var(--bad); }
+.field.good .input { border-color: var(--ok); }
+.msg { font-size: 14px; margin-top: 6px; }
+.field.bad .msg { color: var(--bad); }
+.field.good .msg { color: var(--ok); }
+.caption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+
+section { padding: 72px 0; }
+section.alt { background: var(--soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.intro { max-width: 680px; color: var(--muted); margin: 0 0 40px; font-size: 18px; }
+
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+.card p { margin: 0; color: var(--muted); font-size: 16px; }
+.tag { display: inline-block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--brand); background: #e9efff; border-radius: 999px; padding: 2px 10px; margin-bottom: 12px; }
+
+table.compare { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.compare th, .compare td { padding: 14px 18px; border-bottom: 1px solid var(--line); text-align: left; font-size: 16px; }
+.compare th { background: #fff; font-size: 15px; }
+.compare td:not(:first-child), .compare th:not(:first-child) { text-align: center; width: 150px; }
+.compare tr:last-child td { border-bottom: 0; }
+.yes { color: var(--ok); font-weight: 700; }
+.no { color: #a7aaad; }
+
+.plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: stretch; }
+.plan { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; display: flex; flex-direction: column; }
+.plan.featured { border: 2px solid var(--brand); position: relative; }
+.plan.featured::before {
+	content: "Most popular"; position: absolute; top: -13px; left: 28px; background: var(--brand); color: #fff;
+	font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+}
+.plan h3 { font-size: 20px; }
+.sites { color: var(--muted); margin: 0 0 16px; }
+.price { font-size: 44px; font-weight: 700; letter-spacing: -.02em; margin: 0; }
+.price small { font-size: 16px; font-weight: 400; color: var(--muted); }
+.plan ul { padding: 0; margin: 20px 0 28px; list-style: none; flex: 1; }
+.plan li { padding: 6px 0 6px 26px; position: relative; font-size: 16px; }
+.plan li::before { content: "✓"; position: absolute; left: 0; color: var(--ok); font-weight: 700; }
+.plan .btn { text-align: center; }
+.guarantee { text-align: center; color: var(--muted); margin-top: 28px; font-size: 16px; }
+
+.faq { max-width: 760px; }
+.faq details { border-bottom: 1px solid var(--line); padding: 18px 0; }
+.faq summary { font-weight: 600; cursor: pointer; font-size: 18px; }
+.faq details p { color: var(--muted); margin: 12px 0 0; }
+
+footer { padding: 40px 0; color: var(--muted); font-size: 15px; border-top: 1px solid var(--line); }
+footer .wrap { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+
+@media (max-width: 860px) {
+	h1 { font-size: 36px; }
+	.hero .wrap, .grid3, .plans { grid-template-columns: 1fr; }
+	nav { display: none; }
+	.compare td:not(:first-child), .compare th:not(:first-child) { width: 80px; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+	<div class="wrap">
+		<a class="logo" href="#">Business Email <span>Pro</span></a>
+		<nav aria-label="Page sections">
+			<a href="#features">Features</a>
+			<a href="#compare">Free vs Pro</a>
+			<a href="#pricing">Pricing</a>
+			<a href="#faq">FAQ</a>
+		</nav>
+	</div>
+</header>
+
+<main>
+	<div class="hero">
+		<div class="wrap">
+			<div>
+				<p class="eyebrow">For Contact Form 7 and WPForms</p>
+				<h1>Only real, reachable business leads</h1>
+				<p class="lead">The free plugin blocks Gmail and throwaway addresses. Pro also catches typing mistakes and made-up company domains, so every lead you get can be answered.</p>
+				<div class="actions">
+					<a class="btn" href="#pricing">See pricing</a>
+					<a class="btn ghost" href="#features">What Pro adds</a>
+				</div>
+				<p class="works">One licence covers every supported form plugin on your site.</p>
+			</div>
+
+			<div class="demo" aria-label="Examples of what visitors see">
+				<div class="field bad">
+					<label>Work email</label>
+					<div class="input">jo@acme.con</div>
+					<div class="msg">Did you mean jo@acme.com?</div>
+				</div>
+				<div class="field bad">
+					<label>Work email</label>
+					<div class="input">jo@made-up-company.com</div>
+					<div class="msg">made-up-company.com can't receive email. Please check your email address.</div>
+				</div>
+				<div class="field good">
+					<label>Work email</label>
+					<div class="input">jo@acme.com</div>
+					<div class="msg">Accepted</div>
+				</div>
+				<p class="caption">These are the messages Pro shows, and you can change them.</p>
+			</div>
+		</div>
+	</div>
+
+	<section id="features" class="alt">
+		<div class="wrap">
+			<h2>What Pro adds</h2>
+			<p class="intro">Pro is a separate plugin that you install next to the free one. Your forms stay the same: Pro adds checks to the business email fields you already have.</p>
+
+			<div class="grid3">
+				<div class="card">
+					<span class="tag">New in 1.1</span>
+					<h3>Typo suggestions</h3>
+					<p>Spots mistyped domains such as gmial.com, hotmial.com or acme.con and asks "Did you mean …?" A typing mistake no longer costs you the lead.</p>
+				</div>
+				<div class="card">
+					<span class="tag">New in 1.1</span>
+					<h3>Real-domain check</h3>
+					<p>Rejects addresses at domains that can't receive email, such as made-up company names. If the check can't get a clear answer, the address is accepted.</p>
+				</div>
+				<div class="card">
+					<h3>Soft mode</h3>
+					<p>Would rather not turn anyone away? Accept personal addresses and see in the notification email whether each lead used a business or personal address.</p>
+				</div>
+				<div class="card">
+					<h3>Site-wide rules</h3>
+					<p>One "Always allow" and one "Also block" list for every form on the site. Allow a partner's domain or block a competitor's in seconds, with no code.</p>
+				</div>
+				<div class="card">
+					<h3>Weekly list updates</h3>
+					<p>New throwaway email services appear every week. Pro downloads the latest list automatically, so you don't have to wait for a plugin update.</p>
+				</div>
+				<div class="card">
+					<h3>Business or personal tag</h3>
+					<p>Add one tag to your notification email and every lead is labelled "Business email" or "Personal email (gmail.com)", ready for your sales team.</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section id="compare">
+		<div class="wrap">
+			<h2>Free vs Pro</h2>
+			<p class="intro">The free plugin stays free and fully working. Pro adds the checks that turn "not Gmail" into "a real lead".</p>
+
+			<table class="compare">
+				<thead>
+					<tr><th scope="col">Feature</th><th scope="col">Free</th><th scope="col">Pro</th></tr>
+				</thead>
+				<tbody>
+					<tr><td>Block free, personal and throwaway email domains (37,000+)</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+					<tr><td>Allow or block domains on a form or field</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+					<tr><td>Custom error messages</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+					<tr><td>Typo suggestions ("Did you mean …?")</td><td class="no">–</td><td class="yes">✓</td></tr>
+					<tr><td>Reject domains that can't receive email</td><td class="no">–</td><td class="yes">✓</td></tr>
+					<tr><td>Soft mode: accept personal addresses and label them</td><td class="no">–</td><td class="yes">✓</td></tr>
+					<tr><td>Business or personal tag in notification emails</td><td class="no">–</td><td class="yes">✓</td></tr>
+					<tr><td>Site-wide allow and block lists, no code</td><td class="no">–</td><td class="yes">✓</td></tr>
+					<tr><td>Weekly automatic list updates</td><td class="no">–</td><td class="yes">✓</td></tr>
+				</tbody>
+			</table>
+		</div>
+	</section>
+
+	<section id="pricing" class="alt">
+		<div class="wrap">
+			<h2>Pricing</h2>
+			<p class="intro">Every plan has all Pro features, works with every supported form plugin, and includes a year of updates and support.</p>
+
+			<div class="plans">
+				<div class="plan">
+					<h3>Personal</h3>
+					<p class="sites">1 site</p>
+					<p class="price">$39.99 <small>/ year</small></p>
+					<ul>
+						<li>All Pro features</li>
+						<li>Contact Form 7 and WPForms</li>
+						<li>Updates and support for a year</li>
+					</ul>
+					<a class="btn ghost" href="https://checkout.freemius.com/product/49023/plan/86580/licenses/1/">Buy Personal</a>
+				</div>
+				<div class="plan featured">
+					<h3>Professional</h3>
+					<p class="sites">Up to 5 sites</p>
+					<p class="price">$79.99 <small>/ year</small></p>
+					<ul>
+						<li>All Pro features</li>
+						<li>Contact Form 7 and WPForms</li>
+						<li>Updates and support for a year</li>
+					</ul>
+					<a class="btn" href="https://checkout.freemius.com/product/49023/plan/86581/licenses/5/">Buy Professional</a>
+				</div>
+				<div class="plan">
+					<h3>Agency</h3>
+					<p class="sites">Up to 20 sites</p>
+					<p class="price">$149.99 <small>/ year</small></p>
+					<ul>
+						<li>All Pro features</li>
+						<li>Contact Form 7 and WPForms</li>
+						<li>Updates and support for a year</li>
+					</ul>
+					<a class="btn ghost" href="https://checkout.freemius.com/product/49023/plan/86582/licenses/20/">Buy Agency</a>
+				</div>
+			</div>
+			<p class="guarantee">14-day money-back guarantee, no questions asked. Prices in US dollars. Secure checkout by Freemius.</p>
+		</div>
+	</section>
+
+	<section id="faq">
+		<div class="wrap faq">
+			<h2>Questions</h2>
+
+			<details>
+				<summary>Do I need the free plugin?</summary>
+				<p>Yes. Pro adds features to the free Business Email Field plugin for your form builder, so install that first. Pro works with Contact Form 7 now, and with WPForms as soon as that plugin is published on WordPress.org.</p>
+			</details>
+			<details>
+				<summary>What happens when my licence ends?</summary>
+				<p>Pro's features switch off and the free plugin carries on blocking personal and throwaway addresses as before. Your forms keep working. Renew any time to switch Pro back on.</p>
+			</details>
+			<details>
+				<summary>Can the checks reject a real address?</summary>
+				<p>They are built to avoid it. If the real-domain check can't get a clear answer, it accepts the address. Typo suggestions only match one wrong letter of a popular provider, or a misspelt .com, .net or .org, and leave real domains such as mail.com alone. Add any domain to "Always allow" and it skips both checks.</p>
+			</details>
+			<details>
+				<summary>Does Pro send my visitors' email addresses anywhere?</summary>
+				<p>No. The real-domain check only asks your own server's DNS about the domain, never the full address. The weekly list download sends no site address or visitor data.</p>
+			</details>
+			<details>
+				<summary>How do I install it?</summary>
+				<p>After checkout you get a licence key and a download link by email. Upload the plugin in WordPress, go to Settings → Business Email and enter your key. Updates then arrive like any other plugin update.</p>
+			</details>
+			<details>
+				<summary>How do I get support?</summary>
+				<p>Email <a href="mailto:nikunj8866@gmail.com">nikunj8866@gmail.com</a> with your licence key or order email, and you'll get a reply from the developer.</p>
+			</details>
+			<details>
+				<summary>Can I get a refund?</summary>
+				<p>Yes. If Pro isn't right for you, ask within 14 days of buying for a full refund.</p>
+			</details>
+		</div>
+	</section>
+</main>
+
+<footer>
+	<div class="wrap">
+		<span>Business Email Pro, by Nikunj Hatkar · Support: <a href="mailto:nikunj8866@gmail.com">nikunj8866@gmail.com</a></span>
+		<span><a href="https://wordpress.org/plugins/business-email-field-for-contact-form-7/">Free plugin for Contact Form 7</a></span>
+	</div>
+</footer>
+
+</body>
+</html>
