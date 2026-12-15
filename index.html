@@ -4,315 +4,940 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Business Email Pro: only real, reachable business leads</title>
-<meta name="description" content="Business Email Pro for Contact Form 7 and WPForms: catch mistyped and made-up email domains, accept personal addresses in soft mode, and keep the blocked list up to date every week.">
+<meta name="description" content="Business Email Pro for Contact Form 7 and WPForms catches mistyped and made-up email domains, labels personal addresses, and reports what your forms stopped.">
+<meta name="theme-color" content="#0b1736">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Business Email Pro: only real, reachable business leads">
+<meta property="og:description" content="Catch typos and made-up company domains on your Contact Form 7 and WPForms lead forms.">
+<meta property="og:url" content="https://nikunj8866.github.io/business-email/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233b5bfd'/%3E%3Cpath d='M14 22h36v22H14z' fill='none' stroke='white' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M14 22l18 13 18-13' fill='none' stroke='white' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
 :root {
-	--ink: #1d2327;
-	--muted: #50575e;
-	--line: #dcdcde;
-	--soft: #f6f7f7;
-	--brand: #2b5cd9;
-	--brand-dark: #1e46ad;
-	--ok: #1a7f37;
-	--bad: #b32d2e;
-	--radius: 10px;
+	--navy: #0b1736;
+	--ink: #0f172a;
+	--body: #334155;
+	--muted: #64748b;
+	--line: #e2e8f0;
+	--soft: #f8fafc;
+	--brand: #3b5bfd;
+	--brand-2: #7c3aed;
+	--ok: #059669;
+	--ok-bg: #ecfdf5;
+	--bad: #dc2626;
+	--bad-bg: #fef2f2;
+	--warn-bg: #fffbeb;
+	--radius: 14px;
+	--shadow: 0 1px 2px rgba(15, 23, 42, .06), 0 8px 24px rgba(15, 23, 42, .06);
+	--shadow-lg: 0 2px 4px rgba(15, 23, 42, .06), 0 24px 48px rgba(15, 23, 42, .12);
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 body {
 	margin: 0;
-	font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-	color: var(--ink);
+	font: 17px/1.65 Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	color: var(--body);
 	background: #fff;
+	-webkit-font-smoothing: antialiased;
 }
+h1, h2, h3 { color: var(--ink); letter-spacing: -.02em; }
 a { color: var(--brand); }
-.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
-header.top { border-bottom: 1px solid var(--line); }
-header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-.logo { font-weight: 700; color: var(--ink); text-decoration: none; }
-.logo span { color: var(--brand); }
-nav a { margin-left: 24px; color: var(--muted); text-decoration: none; font-size: 15px; }
-nav a:hover { color: var(--ink); }
+:focus-visible { outline: 3px solid #93a8ff; outline-offset: 2px; border-radius: 6px; }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: -999px; top: 8px; background: #fff; padding: 8px 14px; z-index: 100; }
+.skip:focus { left: 8px; }
 
-.hero { padding: 72px 0 56px; }
-.hero .wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center; }
-.eyebrow { font-size: 14px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--brand); margin: 0 0 12px; }
-h1 { font-size: 46px; line-height: 1.12; margin: 0 0 20px; letter-spacing: -.02em; }
-h2 { font-size: 32px; line-height: 1.2; margin: 0 0 12px; letter-spacing: -.01em; }
-h3 { font-size: 19px; margin: 0 0 8px; }
-.lead { font-size: 20px; color: var(--muted); margin: 0 0 28px; }
+/* Header */
+.top {
+	position: sticky; top: 0; z-index: 50;
+	background: rgba(11, 23, 54, .78);
+	backdrop-filter: saturate(160%) blur(12px);
+	-webkit-backdrop-filter: saturate(160%) blur(12px);
+	border-bottom: 1px solid rgba(255, 255, 255, .08);
+}
+.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+.logo { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 700; font-size: 18px; letter-spacing: -.01em; }
+.logo-mark { width: 32px; height: 32px; border-radius: 9px; background: linear-gradient(135deg, var(--brand), var(--brand-2)); display: grid; place-items: center; box-shadow: 0 4px 14px rgba(59, 91, 253, .45); }
+.logo .pro { background: linear-gradient(90deg, #a5b4fc, #c4b5fd); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.menu { display: flex; align-items: center; gap: 28px; }
+.menu a { color: #cbd5e1; text-decoration: none; font-size: 15px; font-weight: 500; }
+.menu a:hover { color: #fff; }
+.menu .btn { color: #fff; }
+.menu-toggle { display: none; background: none; border: 0; color: #fff; padding: 8px; cursor: pointer; }
+
+/* Buttons */
 .btn {
-	display: inline-block; padding: 13px 22px; border-radius: 8px; font-weight: 600; text-decoration: none;
-	background: var(--brand); color: #fff; border: 2px solid var(--brand);
+	display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+	padding: 12px 22px; border-radius: 10px; font-weight: 600; font-size: 16px; text-decoration: none; cursor: pointer;
+	background: linear-gradient(135deg, var(--brand), #5b4bf5); color: #fff; border: 0; font-family: inherit;
+	box-shadow: 0 6px 18px rgba(59, 91, 253, .35);
+	transition: transform .15s ease, box-shadow .15s ease;
 }
-.btn:hover { background: var(--brand-dark); border-color: var(--brand-dark); }
-.btn.ghost { background: #fff; color: var(--brand); }
-.btn.ghost:hover { background: var(--soft); }
+.btn:hover { transform: translateY(-1px); box-shadow: 0 10px 24px rgba(59, 91, 253, .45); }
+.btn.small { padding: 9px 16px; font-size: 15px; }
+.btn.ghost { background: rgba(255, 255, 255, .08); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25); }
+.btn.ghost:hover { background: rgba(255, 255, 255, .14); }
+.btn.outline { background: #fff; color: var(--brand); box-shadow: inset 0 0 0 2px #c7d2fe; }
+.btn.outline:hover { box-shadow: inset 0 0 0 2px var(--brand); }
+
+/* Hero */
+.hero {
+	position: relative; overflow: hidden; color: #cbd5e1;
+	background:
+		radial-gradient(900px 500px at 85% -10%, rgba(124, 58, 237, .45), transparent 60%),
+		radial-gradient(800px 500px at 0% 20%, rgba(59, 91, 253, .35), transparent 60%),
+		var(--navy);
+	margin-top: -68px; padding: 164px 0 132px;
+}
+.hero::before {
+	content: ""; position: absolute; inset: 0; pointer-events: none;
+	background-image: linear-gradient(rgba(255, 255, 255, .05) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .05) 1px, transparent 1px);
+	background-size: 44px 44px;
+	mask-image: radial-gradient(ellipse at 50% 30%, #000 30%, transparent 75%);
+	-webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 30%, transparent 75%);
+}
+.hero .wrap { position: relative; display: grid; grid-template-columns: 1.05fr 1fr; gap: 64px; align-items: center; }
+.pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 8px; border-radius: 999px; background: rgba(255, 255, 255, .07); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14); font-size: 14px; color: #e2e8f0; margin-bottom: 22px; text-decoration: none; }
+.pill b { background: linear-gradient(135deg, var(--brand), var(--brand-2)); color: #fff; font-size: 12px; padding: 2px 9px; border-radius: 999px; }
+.hero h1 { color: #fff; font-size: 58px; line-height: 1.05; margin: 0 0 22px; letter-spacing: -.035em; }
+.grad { background: linear-gradient(90deg, #93c5fd, #a5b4fc 40%, #d8b4fe); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero .lead { font-size: 20px; margin: 0 0 32px; max-width: 540px; color: #cbd5e1; }
 .actions { display: flex; gap: 12px; flex-wrap: wrap; }
-.works { margin-top: 20px; font-size: 15px; color: var(--muted); }
+.trust { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 30px 0 0; font-size: 14px; color: #94a3b8; padding: 0; list-style: none; }
+.trust li { display: flex; align-items: center; gap: 7px; }
+.trust svg { color: #34d399; flex: none; }
 
-/* Form mock-ups */
-.demo { display: grid; gap: 16px; }
-.field {
-	background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px;
-	box-shadow: 0 1px 2px rgba(0,0,0,.04);
+/* Hero demo window */
+.window { background: #fff; border-radius: 16px; box-shadow: 0 30px 80px rgba(0, 0, 0, .45), 0 0 0 1px rgba(255, 255, 255, .06); overflow: hidden; color: var(--body); transform: perspective(1400px) rotateY(-6deg) rotateX(2deg); transition: transform .6s ease; }
+.window:hover { transform: perspective(1400px) rotateY(0) rotateX(0); }
+.window-bar { display: flex; align-items: center; gap: 7px; padding: 12px 16px; background: #f1f5f9; border-bottom: 1px solid var(--line); }
+.window-bar i { width: 11px; height: 11px; border-radius: 50%; display: block; }
+.window-bar i:nth-child(1) { background: #f87171; } .window-bar i:nth-child(2) { background: #fbbf24; } .window-bar i:nth-child(3) { background: #34d399; }
+.window-bar span { margin-left: 10px; font-size: 13px; color: var(--muted); }
+.window-body { padding: 28px; }
+.window-body h3 { margin: 0 0 4px; font-size: 20px; }
+.window-body p.sub { margin: 0 0 20px; font-size: 14px; color: var(--muted); }
+.fake-label { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 6px; display: block; }
+.fake-input { display: flex; align-items: center; height: 46px; padding: 0 14px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 16px; color: var(--ink); background: #fff; transition: border-color .25s, box-shadow .25s; }
+.fake-input .caret { width: 2px; height: 20px; background: var(--brand); margin-left: 1px; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.fake-input.is-bad { border-color: var(--bad); box-shadow: 0 0 0 4px rgba(220, 38, 38, .1); }
+.fake-input.is-ok { border-color: var(--ok); box-shadow: 0 0 0 4px rgba(5, 150, 105, .1); }
+.fake-msg { min-height: 52px; margin-top: 10px; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; font-size: 14px; opacity: 0; transform: translateY(-4px); transition: opacity .25s, transform .25s; }
+.fake-msg.show { opacity: 1; transform: none; }
+.fake-msg.bad { color: var(--bad); } .fake-msg.ok { color: var(--ok); }
+.chip { flex: none; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+.chip:empty { display: none; }
+.chip.free { background: #f1f5f9; color: #475569; }
+.chip.pro { background: linear-gradient(135deg, #eef2ff, #f5f3ff); color: #4f46e5; box-shadow: inset 0 0 0 1px #c7d2fe; }
+.fake-btn { margin-top: 8px; height: 44px; border-radius: 10px; background: var(--ink); color: #fff; display: grid; place-items: center; font-weight: 600; font-size: 15px; }
+
+/* Sections */
+section { padding: 104px 0; }
+.alt { background: var(--soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.eyebrow { display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--brand); margin: 0 0 12px; }
+h2 { font-size: 42px; line-height: 1.12; margin: 0 0 16px; }
+.intro { font-size: 19px; color: var(--muted); max-width: 680px; margin: 0 0 52px; }
+.center { text-align: center; }
+.center .intro { margin-left: auto; margin-right: auto; }
+
+/* Stats */
+.stats { margin-top: -56px; position: relative; z-index: 2; }
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); background: #fff; border-radius: 18px; box-shadow: var(--shadow-lg); border: 1px solid var(--line); }
+.stat { padding: 28px 24px; text-align: center; }
+.stat + .stat { border-left: 1px solid var(--line); }
+.stat b { display: block; font-size: 36px; color: var(--ink); letter-spacing: -.03em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 15px; color: var(--muted); }
+
+/* Try it */
+.try { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: start; }
+.try-card { background: #fff; border-radius: 18px; box-shadow: var(--shadow-lg); border: 1px solid var(--line); padding: 32px; }
+.try-form { display: flex; gap: 10px; }
+.try-form input {
+	flex: 1; min-width: 0; height: 52px; padding: 0 16px; font: inherit; font-size: 17px; color: var(--ink);
+	border: 1.5px solid #cbd5e1; border-radius: 12px; transition: border-color .2s, box-shadow .2s;
 }
-.field label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
-.input { border: 1px solid #8c8f94; border-radius: 6px; padding: 9px 12px; font-size: 16px; background: #fff; font-family: inherit; }
-.field.bad .input { border-color: var(--bad); }
-.field.good .input { border-color: var(--ok); }
-.msg { font-size: 14px; margin-top: 6px; }
-.field.bad .msg { color: var(--bad); }
-.field.good .msg { color: var(--ok); }
-.caption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+.try-form input:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 4px rgba(59, 91, 253, .15); }
+.try-form .btn { height: 52px; }
+.examples { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; }
+.examples button { font: inherit; font-size: 14px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--soft); color: var(--body); cursor: pointer; transition: border-color .15s, background .15s; }
+.examples button:hover { border-color: #a5b4fc; background: #eef2ff; }
+.switch { display: flex; align-items: center; gap: 12px; margin-top: 22px; font-size: 15px; cursor: pointer; user-select: none; position: relative; }
+.switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.switch .track { width: 44px; height: 26px; border-radius: 999px; background: #cbd5e1; position: relative; transition: background .2s; flex: none; }
+.switch .track::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .2); transition: transform .2s; }
+.switch input:checked + .track { background: var(--brand); }
+.switch input:checked + .track::after { transform: translateX(18px); }
+.switch input:focus-visible + .track { outline: 3px solid #93a8ff; outline-offset: 2px; }
+.result { margin-top: 24px; border-radius: 12px; padding: 18px 20px; display: none; gap: 14px; align-items: flex-start; animation: pop .25s ease; }
+.result.show { display: flex; }
+@keyframes pop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.result.bad { background: var(--bad-bg); color: #991b1b; box-shadow: inset 0 0 0 1px #fecaca; }
+.result.ok { background: var(--ok-bg); color: #065f46; box-shadow: inset 0 0 0 1px #a7f3d0; }
+.result.warn { background: var(--warn-bg); color: #92400e; box-shadow: inset 0 0 0 1px #fde68a; }
+.result.wait { background: var(--soft); color: var(--muted); box-shadow: inset 0 0 0 1px var(--line); }
+.result .icon { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 15px; }
+.result.bad .icon { background: var(--bad); } .result.ok .icon { background: var(--ok); } .result.warn .icon { background: #d97706; } .result.wait .icon { background: #94a3b8; }
+.result strong { display: block; color: inherit; margin-bottom: 2px; }
+.result p { margin: 0; font-size: 15px; }
+.result .chip { margin-left: auto; }
+.result button.link { font: inherit; background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; cursor: pointer; font-weight: 600; }
+.demo-note { font-size: 13px; color: var(--muted); margin: 18px 0 0; }
+.legend { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 14px; }
+.legend li { display: flex; gap: 12px; align-items: flex-start; }
+.legend .chip { margin-top: 3px; }
 
-section { padding: 72px 0; }
-section.alt { background: var(--soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.intro { max-width: 680px; color: var(--muted); margin: 0 0 40px; font-size: 18px; }
+/* Features */
+.features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.feature { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; transition: transform .2s ease, box-shadow .2s ease, border-color .2s; position: relative; }
+.feature:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: #c7d2fe; }
+.feature .ico { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 18px; color: #fff; background: linear-gradient(135deg, var(--brand), var(--brand-2)); box-shadow: 0 8px 18px rgba(91, 75, 245, .3); }
+.feature h3 { margin: 0 0 8px; font-size: 19px; }
+.feature p { margin: 0; color: var(--muted); font-size: 16px; }
+.feature .new { position: absolute; top: 22px; right: 22px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #4f46e5; background: #eef2ff; padding: 3px 9px; border-radius: 999px; }
 
-.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-.card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
-.card p { margin: 0; color: var(--muted); font-size: 16px; }
-.tag { display: inline-block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--brand); background: #e9efff; border-radius: 999px; padding: 2px 10px; margin-bottom: 12px; }
+/* Report preview */
+.report { display: grid; grid-template-columns: 1fr 1.25fr; gap: 56px; align-items: center; }
+.checks { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.checks li { display: flex; gap: 12px; align-items: flex-start; }
+.checks svg { flex: none; margin-top: 4px; color: var(--ok); }
+.dash { background: #fff; border-radius: 16px; box-shadow: var(--shadow-lg); border: 1px solid var(--line); overflow: hidden; }
+.dash-head { display: flex; justify-content: space-between; align-items: center; padding: 16px 22px; border-bottom: 1px solid var(--line); font-size: 14px; }
+.dash-head b { color: var(--ink); }
+.dash-head span { color: var(--muted); }
+.dash-body { padding: 22px; }
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 22px; }
+.tile { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.tile.main { border: 2px solid var(--brand); }
+.tile b { display: block; font-size: 24px; color: var(--ink); line-height: 1.2; font-variant-numeric: tabular-nums; }
+.tile span { display: block; margin-top: 4px; font-size: 12px; line-height: 1.4; color: var(--muted); }
+.bars { display: flex; align-items: flex-end; gap: 6px; height: 120px; padding-top: 6px; border-bottom: 1px solid var(--line); }
+.bars div { flex: 1; border-radius: 4px 4px 0 0; background: linear-gradient(180deg, #818cf8, var(--brand)); transform-origin: bottom; transform: scaleY(0); transition: transform .8s cubic-bezier(.2, .8, .2, 1); }
+.dash.in .bars div { transform: scaleY(1); }
+.dash-caption { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: 8px; }
+.dash table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 18px; }
+.dash th, .dash td { text-align: left; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.dash th { font-weight: 600; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+.dash td:last-child, .dash th:last-child { text-align: right; }
+.dash code { background: var(--soft); padding: 2px 6px; border-radius: 5px; font-size: 13px; }
+.example-tag { font-size: 12px; color: var(--muted); text-align: right; margin: 10px 0 0; }
 
-table.compare { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
-.compare th, .compare td { padding: 14px 18px; border-bottom: 1px solid var(--line); text-align: left; font-size: 16px; }
-.compare th { background: #fff; font-size: 15px; }
-.compare td:not(:first-child), .compare th:not(:first-child) { text-align: center; width: 150px; }
+/* Steps */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; counter-reset: step; }
+.step { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
+.step::before { counter-increment: step; content: counter(step); width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; color: var(--brand); background: #eef2ff; box-shadow: inset 0 0 0 1px #c7d2fe; margin-bottom: 16px; }
+.step h3 { margin: 0 0 6px; font-size: 19px; }
+.step p { margin: 0; color: var(--muted); font-size: 16px; }
+
+/* Compare */
+.compare-wrap { background: #fff; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); }
+table.compare { width: 100%; border-collapse: collapse; }
+.compare th, .compare td { padding: 16px 22px; border-bottom: 1px solid var(--line); text-align: left; font-size: 16px; }
+.compare thead th { background: var(--soft); font-size: 14px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.compare thead th.pro-col { color: #4f46e5; }
+.compare td:not(:first-child), .compare th:not(:first-child) { text-align: center; width: 140px; }
+.compare td.pro-col { background: #f8f9ff; }
 .compare tr:last-child td { border-bottom: 0; }
-.yes { color: var(--ok); font-weight: 700; }
-.no { color: #a7aaad; }
+.yes { color: var(--ok); font-weight: 700; font-size: 18px; }
+.no { color: #cbd5e1; font-size: 18px; }
 
-.plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: stretch; }
-.plan { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; display: flex; flex-direction: column; }
-.plan.featured { border: 2px solid var(--brand); position: relative; }
-.plan.featured::before {
-	content: "Most popular"; position: absolute; top: -13px; left: 28px; background: var(--brand); color: #fff;
-	font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+/* Pricing */
+.billing-note { display: inline-flex; gap: 8px; align-items: center; font-size: 14px; color: var(--muted); background: #fff; border: 1px solid var(--line); padding: 6px 14px; border-radius: 999px; margin-bottom: 40px; }
+.plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: stretch; text-align: left; }
+.plan { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 32px; display: flex; flex-direction: column; transition: transform .2s, box-shadow .2s; }
+.plan:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+.plan.featured { position: relative; border: 2px solid transparent; background: linear-gradient(#fff, #fff) padding-box, linear-gradient(135deg, var(--brand), var(--brand-2)) border-box; box-shadow: 0 20px 50px rgba(59, 91, 253, .18); }
+.plan .badge { position: absolute; top: -14px; left: 32px; background: linear-gradient(135deg, var(--brand), var(--brand-2)); color: #fff; font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 999px; letter-spacing: .03em; }
+.plan h3 { font-size: 20px; margin: 0; }
+.plan .for { color: var(--muted); font-size: 15px; margin: 4px 0 22px; }
+.price { display: flex; align-items: baseline; gap: 6px; margin: 0; }
+.price b { font-size: 48px; color: var(--ink); letter-spacing: -.04em; line-height: 1; }
+.price span { color: var(--muted); font-size: 16px; }
+.sites { margin: 10px 0 0; font-weight: 600; color: var(--ink); }
+.plan ul { list-style: none; padding: 0; margin: 24px 0 30px; flex: 1; display: grid; gap: 10px; align-content: start; }
+.plan li { display: flex; gap: 10px; font-size: 16px; }
+.plan li svg { flex: none; margin-top: 4px; color: var(--ok); }
+.guarantee { display: flex; justify-content: center; align-items: center; gap: 12px; margin: 36px 0 0; color: var(--muted); font-size: 16px; }
+.guarantee svg { color: var(--ok); flex: none; }
+
+/* FAQ */
+.faq { max-width: 800px; margin: 0 auto; }
+.faq details { background: #fff; border: 1px solid var(--line); border-radius: 12px; margin-bottom: 12px; transition: box-shadow .2s, border-color .2s; }
+.faq details[open] { box-shadow: var(--shadow); border-color: #c7d2fe; }
+.faq summary { list-style: none; cursor: pointer; padding: 20px 24px; font-weight: 600; color: var(--ink); font-size: 17px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ""; width: 10px; height: 10px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform .2s; flex: none; margin-top: -4px; }
+.faq details[open] summary::after { transform: rotate(-135deg); margin-top: 4px; }
+.faq details p { margin: 0; padding: 0 24px 22px; color: var(--muted); }
+
+/* CTA */
+.cta { padding: 0 0 104px; }
+.cta-box {
+	border-radius: 24px; padding: 64px 48px; text-align: center; color: #cbd5e1;
+	background: radial-gradient(600px 300px at 80% 0%, rgba(124, 58, 237, .5), transparent 60%), radial-gradient(600px 300px at 10% 100%, rgba(59, 91, 253, .45), transparent 60%), var(--navy);
 }
-.plan h3 { font-size: 20px; }
-.sites { color: var(--muted); margin: 0 0 16px; }
-.price { font-size: 44px; font-weight: 700; letter-spacing: -.02em; margin: 0; }
-.price small { font-size: 16px; font-weight: 400; color: var(--muted); }
-.plan ul { padding: 0; margin: 20px 0 28px; list-style: none; flex: 1; }
-.plan li { padding: 6px 0 6px 26px; position: relative; font-size: 16px; }
-.plan li::before { content: "✓"; position: absolute; left: 0; color: var(--ok); font-weight: 700; }
-.plan .btn { text-align: center; }
-.guarantee { text-align: center; color: var(--muted); margin-top: 28px; font-size: 16px; }
+.cta-box h2 { color: #fff; margin-bottom: 12px; }
+.cta-box p { font-size: 19px; margin: 0 auto 30px; max-width: 560px; }
+.cta-box .actions { justify-content: center; }
 
-.faq { max-width: 760px; }
-.faq details { border-bottom: 1px solid var(--line); padding: 18px 0; }
-.faq summary { font-weight: 600; cursor: pointer; font-size: 18px; }
-.faq details p { color: var(--muted); margin: 12px 0 0; }
+footer { border-top: 1px solid var(--line); padding: 36px 0; font-size: 15px; color: var(--muted); }
+footer .wrap { display: flex; justify-content: space-between; gap: 16px 32px; flex-wrap: wrap; }
+footer nav { display: flex; gap: 22px; flex-wrap: wrap; }
+footer a { color: var(--muted); text-decoration: none; }
+footer a:hover { color: var(--ink); }
 
-footer { padding: 40px 0; color: var(--muted); font-size: 15px; border-top: 1px solid var(--line); }
-footer .wrap { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+/* Reveal on scroll (only when JavaScript runs) */
+.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+.js .reveal.in { opacity: 1; transform: none; }
 
-@media (max-width: 860px) {
-	h1 { font-size: 36px; }
-	.hero .wrap, .grid3, .plans { grid-template-columns: 1fr; }
-	nav { display: none; }
-	.compare td:not(:first-child), .compare th:not(:first-child) { width: 80px; }
+@media (prefers-reduced-motion: reduce) {
+	html { scroll-behavior: auto; }
+	*, *::before, *::after { animation: none !important; transition: none !important; }
+	.js .reveal { opacity: 1; transform: none; }
+	.bars div { transform: none; }
+	.window { transform: none; }
+}
+
+@media (max-width: 960px) {
+	.hero .wrap, .try, .report { grid-template-columns: 1fr; gap: 48px; }
+	.hero h1 { font-size: 44px; }
+	h2 { font-size: 34px; }
+	.features, .steps, .plans { grid-template-columns: 1fr; }
+	.stats-grid { grid-template-columns: repeat(2, 1fr); }
+	.stat:nth-child(3) { border-left: 0; }
+	.stat:nth-child(n+3) { border-top: 1px solid var(--line); }
+	.window { transform: none; }
+	.menu-toggle { display: block; }
+	.menu { display: none; position: absolute; top: 68px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; background: var(--navy); padding: 8px 24px 20px; border-bottom: 1px solid rgba(255, 255, 255, .1); }
+	.menu.open { display: flex; }
+	.menu a { padding: 12px 0; }
+	.menu .btn { margin-top: 8px; }
+	section { padding: 80px 0; }
+}
+@media (max-width: 560px) {
+	.hero { padding-bottom: 104px; }
+	.hero h1 { font-size: 38px; }
+	.tiles { grid-template-columns: repeat(2, 1fr); }
+	.try-form { flex-direction: column; }
+	.compare th, .compare td { padding: 14px 12px; font-size: 15px; }
+	.compare td:not(:first-child), .compare th:not(:first-child) { width: 64px; }
+	.cta-box { padding: 48px 24px; }
+	.try-card { padding: 22px; }
+	.stat b { font-size: 28px; }
 }
 </style>
+<script>document.documentElement.className = 'js';</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="top">
 	<div class="wrap">
-		<a class="logo" href="#">Business Email <span>Pro</span></a>
-		<nav aria-label="Page sections">
+		<a class="logo" href="#">
+			<span class="logo-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+			Business Email <span class="pro">Pro</span>
+		</a>
+		<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
+			<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+		</button>
+		<nav class="menu" id="menu" aria-label="Main">
+			<a href="#try">Try it</a>
 			<a href="#features">Features</a>
-			<a href="#compare">Free vs Pro</a>
+			<a href="#report">Report</a>
 			<a href="#pricing">Pricing</a>
 			<a href="#faq">FAQ</a>
+			<a class="btn small" href="#pricing">Get Pro</a>
 		</nav>
 	</div>
 </header>
 
-<main>
+<main id="main">
 	<div class="hero">
 		<div class="wrap">
 			<div>
-				<p class="eyebrow">For Contact Form 7 and WPForms</p>
-				<h1>Only real, reachable business leads</h1>
+				<a class="pill" href="#report"><b>New</b> Pro 1.2 adds a report of what your forms stopped</a>
+				<h1>Only <span class="grad">real, reachable</span> business leads.</h1>
 				<p class="lead">The free plugin blocks Gmail and throwaway addresses. Pro also catches typing mistakes and made-up company domains, so every lead you get can be answered.</p>
 				<div class="actions">
-					<a class="btn" href="#pricing">See pricing</a>
-					<a class="btn ghost" href="#features">What Pro adds</a>
+					<a class="btn" href="#pricing">Get Pro from $39.99/year</a>
+					<a class="btn ghost" href="#try">Try it live</a>
 				</div>
-				<p class="works">One licence covers every supported form plugin on your site.</p>
+				<ul class="trust">
+					<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Contact Form 7 and WPForms</li>
+					<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Never stores email addresses</li>
+					<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>14-day money-back guarantee</li>
+				</ul>
 			</div>
 
-			<div class="demo" aria-label="Examples of what visitors see">
-				<div class="field bad">
-					<label>Work email</label>
-					<div class="input">jo@acme.con</div>
-					<div class="msg">Did you mean jo@acme.com?</div>
+			<div class="window" aria-hidden="true">
+				<div class="window-bar"><i></i><i></i><i></i><span>yourcompany.com/request-a-demo</span></div>
+				<div class="window-body">
+					<h3>Request a demo</h3>
+					<p class="sub">We'll reply within one business day.</p>
+					<span class="fake-label">Work email</span>
+					<div class="fake-input" id="heroInput"><span id="heroText">jo@acme.con</span><span class="caret"></span></div>
+					<div class="fake-msg" id="heroMsg"><span id="heroMsgText"></span><span class="chip" id="heroChip"></span></div>
+					<div class="fake-btn">Send request</div>
 				</div>
-				<div class="field bad">
-					<label>Work email</label>
-					<div class="input">jo@made-up-company.com</div>
-					<div class="msg">made-up-company.com can't receive email. Please check your email address.</div>
-				</div>
-				<div class="field good">
-					<label>Work email</label>
-					<div class="input">jo@acme.com</div>
-					<div class="msg">Accepted</div>
-				</div>
-				<p class="caption">These are the messages Pro shows, and you can change them.</p>
 			</div>
 		</div>
 	</div>
 
+	<div class="stats">
+		<div class="wrap">
+			<div class="stats-grid reveal">
+				<div class="stat"><b data-count="37000" data-suffix="+">37,000+</b><span>personal and throwaway domains</span></div>
+				<div class="stat"><b>Weekly</b><span>automatic list updates</span></div>
+				<div class="stat"><b data-count="2">2</b><span>form plugins, one licence</span></div>
+				<div class="stat"><b>0</b><span>email addresses stored</span></div>
+			</div>
+		</div>
+	</div>
+
+	<section id="try">
+		<div class="wrap try">
+			<div class="reveal">
+				<span class="eyebrow">Try it live</span>
+				<h2>See what your visitors would see</h2>
+				<p class="intro">Type any email address. You'll get the same message the plugin shows on your form, and whether the free plugin or Pro catches it.</p>
+				<ul class="legend">
+					<li><span class="chip free">Free</span><span>Personal, disposable and badly formed addresses.</span></li>
+					<li><span class="chip pro">Pro</span><span>Typos, domains that can't receive email, and soft mode.</span></li>
+				</ul>
+			</div>
+
+			<div class="try-card reveal">
+				<form class="try-form" id="tryForm" novalidate>
+					<label for="tryEmail" class="sr-only">Email address to check</label>
+					<input id="tryEmail" type="text" inputmode="email" autocomplete="off" spellcheck="false" placeholder="you@company.com" value="jo@gmial.com">
+					<button class="btn" type="submit">Check</button>
+				</form>
+				<div class="examples" role="group" aria-label="Examples to try">
+					<button type="button" data-email="jo@gmail.com">jo@gmail.com</button>
+					<button type="button" data-email="jo@gmial.com">jo@gmial.com</button>
+					<button type="button" data-email="jo@acme.con">jo@acme.con</button>
+					<button type="button" data-email="jo@made-up-company.com">jo@made-up-company.com</button>
+					<button type="button" data-email="jo@mailinator.com">jo@mailinator.com</button>
+					<button type="button" data-email="jo@wordpress.org">jo@wordpress.org</button>
+				</div>
+				<label class="switch">
+					<input type="checkbox" id="softMode">
+					<span class="track" aria-hidden="true"></span>
+					<span><strong>Soft mode</strong>: accept personal addresses and label them instead</span>
+				</label>
+				<div class="result" id="result" role="status" aria-live="polite">
+					<span class="icon" id="resultIcon" aria-hidden="true"></span>
+					<div><strong id="resultTitle"></strong><p id="resultText"></p></div>
+					<span class="chip" id="resultChip"></span>
+				</div>
+				<noscript><p class="demo-note">Turn on JavaScript to try the demo.</p></noscript>
+				<p class="demo-note">The demo runs in your browser with a short list of providers and looks up the domain's mail records with Cloudflare's public DNS. The plugin checks 37,000+ domains with your own server's DNS.</p>
+			</div>
+		</div>
+	</section>
+
 	<section id="features" class="alt">
 		<div class="wrap">
-			<h2>What Pro adds</h2>
-			<p class="intro">Pro is a separate plugin that you install next to the free one. Your forms stay the same: Pro adds checks to the business email fields you already have.</p>
-
-			<div class="grid3">
-				<div class="card">
-					<span class="tag">New in 1.1</span>
+			<div class="center reveal">
+				<span class="eyebrow">What Pro adds</span>
+				<h2>Everything between "not Gmail" and "a real lead"</h2>
+				<p class="intro">Pro is a separate plugin you install next to the free one. Your forms stay exactly as they are.</p>
+			</div>
+			<div class="features">
+				<div class="feature reveal">
+					<span class="new">New in 1.1</span>
+					<div class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19 8 5l5 14M4.8 14h6.4"/><path d="m15 15 2.5 2.5L22 12"/></svg></div>
 					<h3>Typo suggestions</h3>
-					<p>Spots mistyped domains such as gmial.com, hotmial.com or acme.con and asks "Did you mean …?" A typing mistake no longer costs you the lead.</p>
+					<p>Spots mistyped domains such as gmial.com, hotmial.com or acme.con and asks "Did you mean …?" A slip of the finger no longer costs you the lead.</p>
 				</div>
-				<div class="card">
-					<span class="tag">New in 1.1</span>
+				<div class="feature reveal">
+					<span class="new">New in 1.1</span>
+					<div class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
 					<h3>Real-domain check</h3>
-					<p>Rejects addresses at domains that can't receive email, such as made-up company names. If the check can't get a clear answer, the address is accepted.</p>
+					<p>Rejects addresses at domains that can't receive email, such as made-up company names. If DNS can't give a clear answer, the address is accepted.</p>
 				</div>
-				<div class="card">
-					<span class="tag">New in 1.2</span>
+				<div class="feature reveal">
+					<span class="new">New in 1.2</span>
+					<div class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V11M11 20V5M17 20v-6M22 20H2"/></svg></div>
 					<h3>Report</h3>
-					<p>See how many personal, mistyped and fake addresses each form stopped in the last 7, 30 or 90 days, and the most common domains. It stores counts, never email addresses.</p>
+					<p>See how many personal, mistyped and fake addresses each form stopped in the last 7, 30 or 90 days, plus the most common domains.</p>
 				</div>
-				<div class="card">
-					<h3>Site-wide rules</h3>
-					<p>One "Always allow" and one "Also block" list for every form on the site. Allow a partner's domain or block a competitor's in seconds, with no code.</p>
-				</div>
-				<div class="card">
-					<h3>Weekly list updates</h3>
-					<p>New throwaway email services appear every week. Pro downloads the latest list automatically, so you don't have to wait for a plugin update.</p>
-				</div>
-				<div class="card">
+				<div class="feature reveal">
+					<div class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="10" rx="5"/><circle cx="16" cy="12" r="2.5"/></svg></div>
 					<h3>Soft mode with labels</h3>
-					<p>Would rather not turn anyone away? Accept personal addresses, and every notification email says "Business email" or "Personal email (gmail.com)" for your sales team.</p>
+					<p>Would rather not turn anyone away? Accept personal addresses, and every notification says "Business email" or "Personal email (gmail.com)".</p>
 				</div>
+				<div class="feature reveal">
+					<div class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
+					<h3>Site-wide rules</h3>
+					<p>One "Always allow" and one "Also block" list for every form on the site. Allow a partner's domain or block a competitor's, with no code.</p>
+				</div>
+				<div class="feature reveal">
+					<div class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></div>
+					<h3>Weekly list updates</h3>
+					<p>New throwaway email services appear every week. Pro downloads the latest list automatically, so you never wait for a plugin update.</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section id="report">
+		<div class="wrap report">
+			<div class="reveal">
+				<span class="eyebrow">New in Pro 1.2</span>
+				<h2>See the leads your forms saved you from</h2>
+				<p class="intro">The report in Settings → Business Email shows what every form stopped and accepted, so you know the plugin is earning its keep.</p>
+				<ul class="checks">
+					<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Totals for the last 7, 30 or 90 days, and a dashboard widget</span></li>
+					<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>A breakdown for every form on the site</span></li>
+					<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>The most common rejected domains</span></li>
+					<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Counts only: no email addresses, no visitor data</span></li>
+				</ul>
+			</div>
+			<div class="dash reveal" id="dash" role="img" aria-label="Example report: 214 addresses stopped in the last 30 days, including 168 personal or disposable, 29 typos and 17 domains that can't receive email.">
+				<div class="dash-head"><b>Business Email Pro · Report</b><span>Last 30 days</span></div>
+				<div class="dash-body">
+					<div class="tiles">
+						<div class="tile main"><b data-count="214">214</b><span>Addresses stopped</span></div>
+						<div class="tile"><b data-count="168">168</b><span>Personal or disposable</span></div>
+						<div class="tile"><b data-count="29">29</b><span>Typos caught</span></div>
+						<div class="tile"><b data-count="17">17</b><span>Can't receive email</span></div>
+					</div>
+					<div class="bars"></div>
+					<div class="dash-caption"><span>30 days ago</span><span>Today</span></div>
+					<table>
+						<thead><tr><th>Domain</th><th>Outcome</th><th>Count</th></tr></thead>
+						<tbody>
+							<tr><td><code>gmail.com</code></td><td>Personal or disposable</td><td>74</td></tr>
+							<tr><td><code>gmial.com</code></td><td>Typo caught</td><td>11</td></tr>
+							<tr><td><code>acme.con</code></td><td>Typo caught</td><td>6</td></tr>
+						</tbody>
+					</table>
+					<p class="example-tag">Example data</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="alt">
+		<div class="wrap">
+			<div class="center reveal">
+				<span class="eyebrow">How it works</span>
+				<h2>Up and running in five minutes</h2>
+				<p class="intro">No new forms to build, and nothing to set up unless you want to.</p>
+			</div>
+			<div class="steps">
+				<div class="step reveal"><h3>Install the free plugin</h3><p>Add Business Email Field for your form builder from WordPress.org and use its business email field on your forms.</p></div>
+				<div class="step reveal"><h3>Add Pro</h3><p>Upload Business Email Pro and enter your licence key under Settings → Business Email.</p></div>
+				<div class="step reveal"><h3>Collect better leads</h3><p>Typos and fake domains are caught on every form straight away. Check the report any time.</p></div>
 			</div>
 		</div>
 	</section>
 
 	<section id="compare">
 		<div class="wrap">
-			<h2>Free vs Pro</h2>
-			<p class="intro">The free plugin stays free and fully working. Pro adds the checks that turn "not Gmail" into "a real lead".</p>
-
-			<table class="compare">
-				<thead>
-					<tr><th scope="col">Feature</th><th scope="col">Free</th><th scope="col">Pro</th></tr>
-				</thead>
-				<tbody>
-					<tr><td>Block free, personal and throwaway email domains (37,000+)</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-					<tr><td>Allow or block domains on a form or field</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-					<tr><td>Custom error messages</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-					<tr><td>Typo suggestions ("Did you mean …?")</td><td class="no">–</td><td class="yes">✓</td></tr>
-					<tr><td>Reject domains that can't receive email</td><td class="no">–</td><td class="yes">✓</td></tr>
-					<tr><td>Soft mode: accept personal addresses and label them</td><td class="no">–</td><td class="yes">✓</td></tr>
-					<tr><td>Business or personal tag in notification emails</td><td class="no">–</td><td class="yes">✓</td></tr>
-					<tr><td>Report of stopped addresses per form</td><td class="no">–</td><td class="yes">✓</td></tr>
-					<tr><td>Site-wide allow and block lists, no code</td><td class="no">–</td><td class="yes">✓</td></tr>
-					<tr><td>Weekly automatic list updates</td><td class="no">–</td><td class="yes">✓</td></tr>
-				</tbody>
-			</table>
+			<div class="center reveal">
+				<span class="eyebrow">Free vs Pro</span>
+				<h2>The free plugin stays free</h2>
+				<p class="intro">It keeps blocking personal and throwaway addresses. Pro adds the checks that turn "not Gmail" into "a real lead".</p>
+			</div>
+			<div class="compare-wrap reveal">
+				<table class="compare">
+					<thead><tr><th scope="col">Feature</th><th scope="col">Free</th><th scope="col" class="pro-col">Pro</th></tr></thead>
+					<tbody>
+						<tr><td>Block 37,000+ personal and throwaway email domains</td><td class="yes"><span aria-hidden="true">✓</span><span class="sr-only">Yes</span></td><td class="yes pro-col"><span aria-hidden="true">✓</span><span class="sr-only">Yes</span></td></tr>
+						<tr><td>Allow or block domains on a form or field</td><td class="yes"><span aria-hidden="true">✓</span><span class="sr-only">Yes</span></td><td class="yes pro-col"><span aria-hidden="true">✓</span><span class="sr-only">Yes</span></td></tr>
+						<tr><td>Custom error messages</td><td class="yes"><span aria-hidden="true">✓</span><span class="sr-only">Yes</span></td><td class="yes pro-col"><span aria-hidden="true">✓</span><span class="sr-only">Yes</span></td></tr>
+						<tr><td>Typo suggestions ("Did you mean …?")</td><td class="no"><span aria-hidden="true">–</span><span class="sr-only">No</span></td><td class="yes pro-col"><span aria-hidden="true">✓</span><span class="sr-only">Yes</span></td></tr>
+						<tr><td>Reject domains that can't receive email</td><td class="no"><span aria-hidden="true">–</span><span class="sr-only">No</span></td><td class="yes pro-col"><span aria-hidden="true">✓</span><span class="sr-only">Yes</span></td></tr>
+						<tr><td>Report of stopped addresses per form</td><td class="no"><span aria-hidden="true">–</span><span class="sr-only">No</span></td><td class="yes pro-col"><span aria-hidden="true">✓</span><span class="sr-only">Yes</span></td></tr>
+						<tr><td>Soft mode with business or personal labels</td><td class="no"><span aria-hidden="true">–</span><span class="sr-only">No</span></td><td class="yes pro-col"><span aria-hidden="true">✓</span><span class="sr-only">Yes</span></td></tr>
+						<tr><td>Site-wide allow and block lists, no code</td><td class="no"><span aria-hidden="true">–</span><span class="sr-only">No</span></td><td class="yes pro-col"><span aria-hidden="true">✓</span><span class="sr-only">Yes</span></td></tr>
+						<tr><td>Weekly automatic list updates</td><td class="no"><span aria-hidden="true">–</span><span class="sr-only">No</span></td><td class="yes pro-col"><span aria-hidden="true">✓</span><span class="sr-only">Yes</span></td></tr>
+					</tbody>
+				</table>
+			</div>
 		</div>
 	</section>
 
 	<section id="pricing" class="alt">
-		<div class="wrap">
-			<h2>Pricing</h2>
-			<p class="intro">Every plan has all Pro features, works with every supported form plugin, and includes a year of updates and support.</p>
-
+		<div class="wrap center">
+			<div class="reveal">
+				<span class="eyebrow">Pricing</span>
+				<h2>Simple yearly plans</h2>
+				<p class="intro">Every plan has every Pro feature, works with every supported form plugin, and includes a year of updates and support.</p>
+				<span class="billing-note">Billed yearly in US dollars</span>
+			</div>
 			<div class="plans">
-				<div class="plan">
+				<div class="plan reveal">
 					<h3>Personal</h3>
+					<p class="for">For one business website</p>
+					<p class="price"><b>$39.99</b><span>/ year</span></p>
 					<p class="sites">1 site</p>
-					<p class="price">$39.99 <small>/ year</small></p>
 					<ul>
-						<li>All Pro features</li>
-						<li>Contact Form 7 and WPForms</li>
-						<li>Updates and support for a year</li>
+						<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>All Pro features</li>
+						<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Contact Form 7 and WPForms</li>
+						<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Updates and support for a year</li>
 					</ul>
-					<a class="btn ghost" href="https://checkout.freemius.com/product/49023/plan/86580/licenses/1/">Buy Personal</a>
+					<a class="btn outline" href="https://checkout.freemius.com/product/49023/plan/86580/licenses/1/">Buy Personal</a>
 				</div>
-				<div class="plan featured">
+				<div class="plan featured reveal">
+					<span class="badge">Most popular</span>
 					<h3>Professional</h3>
+					<p class="for">For freelancers and growing businesses</p>
+					<p class="price"><b>$79.99</b><span>/ year</span></p>
 					<p class="sites">Up to 5 sites</p>
-					<p class="price">$79.99 <small>/ year</small></p>
 					<ul>
-						<li>All Pro features</li>
-						<li>Contact Form 7 and WPForms</li>
-						<li>Updates and support for a year</li>
+						<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>All Pro features</li>
+						<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Contact Form 7 and WPForms</li>
+						<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Updates and support for a year</li>
 					</ul>
 					<a class="btn" href="https://checkout.freemius.com/product/49023/plan/86581/licenses/5/">Buy Professional</a>
 				</div>
-				<div class="plan">
+				<div class="plan reveal">
 					<h3>Agency</h3>
+					<p class="for">For agencies managing client sites</p>
+					<p class="price"><b>$149.99</b><span>/ year</span></p>
 					<p class="sites">Up to 20 sites</p>
-					<p class="price">$149.99 <small>/ year</small></p>
 					<ul>
-						<li>All Pro features</li>
-						<li>Contact Form 7 and WPForms</li>
-						<li>Updates and support for a year</li>
+						<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>All Pro features</li>
+						<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Contact Form 7 and WPForms</li>
+						<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Updates and support for a year</li>
 					</ul>
-					<a class="btn ghost" href="https://checkout.freemius.com/product/49023/plan/86582/licenses/20/">Buy Agency</a>
+					<a class="btn outline" href="https://checkout.freemius.com/product/49023/plan/86582/licenses/20/">Buy Agency</a>
 				</div>
 			</div>
-			<p class="guarantee">14-day money-back guarantee, no questions asked. Prices in US dollars. Secure checkout by Freemius.</p>
+			<p class="guarantee reveal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>14-day money-back guarantee, no questions asked. Secure checkout by Freemius.</p>
 		</div>
 	</section>
 
 	<section id="faq">
-		<div class="wrap faq">
-			<h2>Questions</h2>
-
-			<details>
-				<summary>Do I need the free plugin?</summary>
-				<p>Yes. Pro adds features to the free Business Email Field plugin for your form builder, so install that first. Pro works with Contact Form 7 now, and with WPForms as soon as that plugin is published on WordPress.org.</p>
-			</details>
-			<details>
-				<summary>What happens when my licence ends?</summary>
-				<p>Pro's features switch off and the free plugin carries on blocking personal and throwaway addresses as before. Your forms keep working. Renew any time to switch Pro back on.</p>
-			</details>
-			<details>
-				<summary>Can the checks reject a real address?</summary>
-				<p>They are built to avoid it. If the real-domain check can't get a clear answer, it accepts the address. Typo suggestions only match one wrong letter of a popular provider, or a misspelt .com, .net or .org, and leave real domains such as mail.com alone. Add any domain to "Always allow" and it skips both checks.</p>
-			</details>
-			<details>
-				<summary>Does Pro send my visitors' email addresses anywhere?</summary>
-				<p>No. The real-domain check only asks your own server's DNS about the domain, never the full address. The weekly list download sends no site address or visitor data.</p>
-			</details>
-			<details>
-				<summary>How do I install it?</summary>
-				<p>After checkout you get a licence key and a download link by email. Upload the plugin in WordPress, go to Settings → Business Email and enter your key. Updates then arrive like any other plugin update.</p>
-			</details>
-			<details>
-				<summary>How do I get support?</summary>
-				<p>Email <a href="mailto:nikunj8866@gmail.com">nikunj8866@gmail.com</a> with your licence key or order email, and you'll get a reply from the developer.</p>
-			</details>
-			<details>
-				<summary>Can I get a refund?</summary>
-				<p>Yes. If Pro isn't right for you, ask within 14 days of buying for a full refund.</p>
-			</details>
+		<div class="wrap">
+			<div class="center reveal">
+				<span class="eyebrow">FAQ</span>
+				<h2>Questions, answered</h2>
+			</div>
+			<div class="faq reveal">
+				<details>
+					<summary>Do I need the free plugin?</summary>
+					<p>Yes. Pro adds features to the free Business Email Field plugin for your form builder, so install that first. Pro works with Contact Form 7 now, and with WPForms as soon as that plugin is published on WordPress.org.</p>
+				</details>
+				<details>
+					<summary>What happens when my licence ends?</summary>
+					<p>Pro's features switch off and the free plugin carries on blocking personal and throwaway addresses as before. Your forms keep working. Renew any time to switch Pro back on.</p>
+				</details>
+				<details>
+					<summary>Can the checks reject a real address?</summary>
+					<p>They are built to avoid it. If the real-domain check can't get a clear answer, it accepts the address. Typo suggestions only match one wrong letter of a popular provider, or a misspelt .com, .net or .org, and leave real domains such as mail.com alone. Add any domain to "Always allow" and it skips both checks.</p>
+				</details>
+				<details>
+					<summary>Does Pro send my visitors' email addresses anywhere?</summary>
+					<p>No. The real-domain check only asks your own server's DNS about the domain, never the full address. The report stores counts and domains, never email addresses. The weekly list download sends no site address or visitor data.</p>
+				</details>
+				<details>
+					<summary>How do I install it?</summary>
+					<p>After checkout you get a licence key and a download link by email. Upload the plugin in WordPress, go to Settings → Business Email and enter your key. Updates then arrive like any other plugin update.</p>
+				</details>
+				<details>
+					<summary>How do I get support?</summary>
+					<p>Email <a href="mailto:nikunj8866@gmail.com">nikunj8866@gmail.com</a> with your licence key or order email, and you'll get a reply from the developer.</p>
+				</details>
+				<details>
+					<summary>Can I get a refund?</summary>
+					<p>Yes. If Pro isn't right for you, ask within 14 days of buying for a full refund.</p>
+				</details>
+			</div>
 		</div>
 	</section>
+
+	<div class="cta">
+		<div class="wrap">
+			<div class="cta-box reveal">
+				<h2>Stop losing leads to typos and fake domains</h2>
+				<p>Add Pro to your forms today. If it isn't right for you, get a full refund within 14 days.</p>
+				<div class="actions">
+					<a class="btn" href="#pricing">See plans</a>
+					<a class="btn ghost" href="https://wordpress.org/plugins/business-email-field-for-contact-form-7/">Get the free plugin</a>
+				</div>
+			</div>
+		</div>
+	</div>
 </main>
 
 <footer>
 	<div class="wrap">
-		<span>Business Email Pro, by Nikunj Hatkar · Support: <a href="mailto:nikunj8866@gmail.com">nikunj8866@gmail.com</a></span>
-		<span><a href="https://wordpress.org/plugins/business-email-field-for-contact-form-7/">Free plugin for Contact Form 7</a></span>
+		<span>© <span id="year">2026</span> Business Email Pro by Nikunj Hatkar</span>
+		<nav aria-label="Footer">
+			<a href="https://wordpress.org/plugins/business-email-field-for-contact-form-7/">Free plugin for Contact Form 7</a>
+			<a href="mailto:nikunj8866@gmail.com">Support</a>
+			<a href="#pricing">Pricing</a>
+		</nav>
 	</div>
 </footer>
 
+<script>
+(function () {
+	'use strict';
+
+	var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	document.getElementById('year').textContent = new Date().getFullYear();
+
+	/* Mobile menu */
+	var toggle = document.querySelector('.menu-toggle');
+	var menu = document.getElementById('menu');
+	function setMenu(open) {
+		menu.classList.toggle('open', open);
+		toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+		toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+	}
+	toggle.addEventListener('click', function () { setMenu(!menu.classList.contains('open')); });
+	menu.addEventListener('click', function (e) { if (e.target.closest('a')) { setMenu(false); } });
+	document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { setMenu(false); } });
+
+	/* ---------- The plugin's rules, in JavaScript ---------- */
+
+	// A short sample of the 37,000+ domains the plugin blocks.
+	var PERSONAL = ['gmail.com', 'googlemail.com', 'yahoo.com', 'yahoo.co.uk', 'yahoo.co.in', 'ymail.com', 'hotmail.com', 'hotmail.co.uk', 'hotmail.fr', 'hotmail.de', 'hotmail.it', 'hotmail.es', 'hotmail.ca', 'outlook.com', 'outlook.de', 'outlook.fr', 'outlook.in', 'live.com', 'live.co.uk', 'live.ca', 'msn.com', 'yahoo.ca', 'yahoo.fr', 'yahoo.de', 'yahoo.com.au', 'protonmail.ch', 'icloud.com', 'me.com', 'mac.com', 'aol.com', 'protonmail.com', 'proton.me', 'gmx.com', 'gmx.de', 'web.de', 'mail.com', 'email.com', 'yandex.com', 'yandex.ru', 'mail.ru', 'zoho.com', 'rediffmail.com', 'qq.com', '163.com', 'comcast.net', 'verizon.net', 'sbcglobal.net', 'btinternet.com', 'mailinator.com', 'guerrillamail.com', '10minutemail.com', 'temp-mail.org', 'tempmail.com', 'yopmail.com', 'sharklasers.com', 'trashmail.com', 'getnada.com', 'gmial.com', 'hotmial.com'];
+
+	// Same rules as the plugin's typo check.
+	var PROVIDERS = ['gmail.com', 'googlemail.com', 'yahoo.com', 'yahoo.co.uk', 'yahoo.co.in', 'ymail.com', 'hotmail.com', 'hotmail.co.uk', 'hotmail.fr', 'outlook.com', 'icloud.com', 'protonmail.com', 'yandex.com', 'yandex.ru', 'rediffmail.com', 'comcast.net', 'verizon.net', 'sbcglobal.net', 'btinternet.com'];
+	var REAL = ['y7mail.com'];
+	var TLD_FIXES = { con: 'com', cmo: 'com', ocm: 'com', vom: 'com', xom: 'com', cpm: 'com', cim: 'com', clm: 'com', comm: 'com', coom: 'com', nte: 'net', ner: 'net', nett: 'net', ogr: 'org', rog: 'org', orgg: 'org', prg: 'org' };
+
+	function distance(a, b) {
+		var d = [], i, j;
+		for (i = 0; i <= a.length; i++) { d[i] = [i]; }
+		for (j = 0; j <= b.length; j++) { d[0][j] = j; }
+		for (i = 1; i <= a.length; i++) {
+			for (j = 1; j <= b.length; j++) {
+				var cost = a[i - 1] === b[j - 1] ? 0 : 1;
+				d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + cost);
+				if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
+					d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+				}
+			}
+		}
+		return d[a.length][b.length];
+	}
+
+	function isCountryVersion(domain, provider) {
+		var dd = domain.lastIndexOf('.'), dp = provider.lastIndexOf('.');
+		if (dd < 0 || dp < 0 || domain.slice(0, dd) !== provider.slice(0, dp)) { return false; }
+		var tld = domain.slice(dd + 1);
+		return tld.length === 2 && tld !== 'co';
+	}
+
+	function isSlip(domain, provider) {
+		var i;
+		if (domain.length === provider.length) {
+			for (i = 0; i < domain.length - 1; i++) {
+				if (domain[i] !== provider[i]) {
+					return domain[i] === provider[i + 1] && domain[i + 1] === provider[i] && domain.slice(i + 2) === provider.slice(i + 2);
+				}
+			}
+			return false;
+		}
+		var longer = domain.length > provider.length ? domain : provider;
+		var shorter = longer === domain ? provider : domain;
+		for (i = 1; i < longer.length; i++) {
+			if (longer.slice(0, i) + longer.slice(i + 1) === shorter) { return true; }
+		}
+		return false;
+	}
+
+	function suggest(domain, strict) {
+		if (PROVIDERS.indexOf(domain) > -1 || REAL.indexOf(domain) > -1) { return null; }
+		var dot = domain.lastIndexOf('.');
+		var fix = dot > -1 ? TLD_FIXES[domain.slice(dot + 1)] : null;
+		var fixed = fix ? domain.slice(0, dot + 1) + fix : domain;
+		if (PROVIDERS.indexOf(fixed) > -1) { return { domain: fixed, provider: true }; }
+		for (var i = 0; i < PROVIDERS.length; i++) {
+			var p = PROVIDERS[i];
+			if (Math.abs(fixed.length - p.length) > 1 || isCountryVersion(fixed, p)) { continue; }
+			if (distance(fixed, p) === 1 && (!strict || isSlip(fixed, p))) { return { domain: p, provider: true }; }
+		}
+		return fixed !== domain ? { domain: fixed, provider: false } : null;
+	}
+
+	function parse(value) {
+		var email = value.trim().toLowerCase();
+		var m = /^[a-z0-9.!#$%&'*+\/=?^_`{|}~-]+@([a-z0-9-]+(\.[a-z0-9-]+)+)$/.exec(email);
+		if (!m || m[1].split('.').some(function (l) { return l[0] === '-' || l[l.length - 1] === '-'; })) { return null; }
+		return { local: email.slice(0, email.indexOf('@')), domain: m[1] };
+	}
+
+	// Like the plugin's mail check: "can't receive email" only when DNS clearly says so.
+	function dns(name, type) {
+		return fetch('https://cloudflare-dns.com/dns-query?name=' + encodeURIComponent(name) + '&type=' + type, { headers: { accept: 'application/dns-json' } })
+			.then(function (r) { if (!r.ok) { throw new Error('dns'); } return r.json(); });
+	}
+	function acceptsMail(domain) {
+		return dns(domain, 'MX').then(function (mx) {
+			if (mx.Status === 3) { return false; }
+			if (mx.Status !== 0) { return true; }
+			var answers = (mx.Answer || []).filter(function (a) { return a.type === 15; });
+			if (answers.length) {
+				return answers.some(function (a) { var t = String(a.data).split(' ')[1] || ''; return t !== '' && t !== '.'; });
+			}
+			return dns(domain, 'A').then(function (a) {
+				if ((a.Answer || []).length) { return true; }
+				return dns(domain, 'AAAA').then(function (aaaa) { return (aaaa.Answer || []).length > 0; });
+			});
+		}).catch(function () { return true; });
+	}
+
+	var BUSINESS_MSG = 'Please use your business email address. Personal email providers are not accepted.';
+
+	function typo(a, s) {
+		return { kind: 'bad', title: 'Rejected', text: 'Did you mean ', fix: a.local + '@' + s.domain, chip: 'pro' };
+	}
+
+	// Resolves to { kind, title, text, chip, fix, note }.
+	function check(value, soft) {
+		var a = parse(value);
+		var s;
+		if (!a) {
+			return Promise.resolve({ kind: 'bad', title: 'Rejected', text: 'Please enter a valid email address.', chip: 'free' });
+		}
+		if (PERSONAL.indexOf(a.domain) > -1) {
+			if (!soft) { return Promise.resolve({ kind: 'bad', title: 'Rejected', text: BUSINESS_MSG, chip: 'free' }); }
+			s = suggest(a.domain, true);
+			if (s) { return Promise.resolve(typo(a, s)); }
+			return Promise.resolve({ kind: 'warn', title: 'Accepted and labelled', text: 'Your notification email says "Personal email (' + a.domain + ')".', chip: 'pro' });
+		}
+		s = suggest(a.domain, false);
+		if (s) {
+			if (s.provider && !soft) { return Promise.resolve({ kind: 'bad', title: 'Rejected', note: ': a mistyped ' + s.domain + ' address', text: BUSINESS_MSG, chip: 'pro' }); }
+			return Promise.resolve(typo(a, s));
+		}
+		return acceptsMail(a.domain).then(function (ok) {
+			if (!ok) { return { kind: 'bad', title: 'Rejected', text: a.domain + " can't receive email. Please check your email address.", chip: 'pro' }; }
+			return { kind: 'ok', title: 'Accepted', text: 'A business address at a domain that receives email.' + (soft ? ' Your notification email says "Business email".' : ''), chip: soft ? 'pro' : 'free' };
+		});
+	}
+
+	/* ---------- Try it ---------- */
+	var form = document.getElementById('tryForm');
+	var input = document.getElementById('tryEmail');
+	var softBox = document.getElementById('softMode');
+	var box = document.getElementById('result');
+	var icon = document.getElementById('resultIcon');
+	var title = document.getElementById('resultTitle');
+	var text = document.getElementById('resultText');
+	var chip = document.getElementById('resultChip');
+	var run = 0;
+
+	function show(r) {
+		box.className = 'result show ' + r.kind;
+		icon.textContent = { ok: '✓', warn: '!', wait: '…' }[r.kind] || '✕';
+		title.textContent = r.title + (r.note || '');
+		text.textContent = r.text;
+		if (r.fix) {
+			var b = document.createElement('button');
+			b.type = 'button';
+			b.className = 'link';
+			b.textContent = r.fix;
+			b.addEventListener('click', function () { input.value = r.fix; submit(); });
+			text.appendChild(b);
+			text.appendChild(document.createTextNode('?'));
+		}
+		chip.className = 'chip' + (r.chip ? ' ' + r.chip : '');
+		chip.textContent = r.chip === 'pro' ? 'Caught by Pro' : r.chip === 'free' ? 'Free plugin' : '';
+		if (r.kind === 'ok' || r.kind === 'warn') { chip.textContent = r.chip === 'pro' ? 'Pro' : 'Free plugin'; }
+	}
+
+	function submit() {
+		var mine = ++run;
+		show({ kind: 'wait', title: 'Checking…', text: 'Looking up the domain.' });
+		check(input.value, softBox.checked).then(function (r) { if (mine === run) { show(r); } });
+	}
+
+	form.addEventListener('submit', function (e) { e.preventDefault(); submit(); });
+	softBox.addEventListener('change', submit);
+	Array.prototype.forEach.call(document.querySelectorAll('.examples button'), function (b) {
+		b.addEventListener('click', function () { input.value = b.getAttribute('data-email'); submit(); });
+	});
+	submit();
+
+	/* ---------- Hero animation ---------- */
+	var heroInput = document.getElementById('heroInput');
+	var heroText = document.getElementById('heroText');
+	var heroMsg = document.getElementById('heroMsg');
+	var heroMsgText = document.getElementById('heroMsgText');
+	var heroChip = document.getElementById('heroChip');
+	var SCENES = [
+		{ email: 'jo@gmail.com', ok: false, msg: BUSINESS_MSG, chip: 'free' },
+		{ email: 'jo@acme.con', ok: false, msg: 'Did you mean jo@acme.com?', chip: 'pro' },
+		{ email: 'jo@made-up-company.com', ok: false, msg: "made-up-company.com can't receive email. Please check your email address.", chip: 'pro' },
+		{ email: 'jo@acme.com', ok: true, msg: '✓ Thanks! Your request was sent.', chip: '' }
+	];
+	function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+	function setHero(scene, typed, showMsg) {
+		heroText.textContent = typed;
+		heroInput.className = 'fake-input' + (showMsg ? (scene.ok ? ' is-ok' : ' is-bad') : '');
+		heroMsg.className = 'fake-msg' + (showMsg ? ' show ' + (scene.ok ? 'ok' : 'bad') : '');
+		heroMsgText.textContent = showMsg ? scene.msg : '';
+		heroChip.className = 'chip' + (scene.chip ? ' ' + scene.chip : '');
+		heroChip.textContent = showMsg && scene.chip ? (scene.chip === 'pro' ? 'Caught by Pro' : 'Free plugin') : '';
+	}
+	function playScene(n) {
+		var scene = SCENES[n];
+		var i = 0;
+		function type() {
+			setHero(scene, scene.email.slice(0, i), false);
+			if (i++ < scene.email.length) { return wait(55 + Math.random() * 45).then(type); }
+			return wait(450)
+				.then(function () { setHero(scene, scene.email, true); return wait(2600); })
+				.then(erase);
+		}
+		var j = scene.email.length;
+		function erase() {
+			setHero(scene, scene.email.slice(0, Math.max(0, j)), false);
+			j -= 2;
+			if (j >= -1) { return wait(18).then(erase); }
+			return wait(300);
+		}
+		return type().then(function () { playScene((n + 1) % SCENES.length); });
+	}
+	if (reduceMotion) { setHero(SCENES[1], SCENES[1].email, true); } else { playScene(0); }
+
+	/* ---------- Report bars (example data) ---------- */
+	var bars = document.querySelector('.bars');
+	[22, 35, 28, 40, 31, 52, 45, 38, 60, 48, 41, 55, 66, 50, 44, 58, 71, 62, 49, 57, 75, 68, 54, 63, 80, 70, 61, 77, 86, 72].forEach(function (h, i) {
+		var d = document.createElement('div');
+		d.style.height = h + '%';
+		d.style.transitionDelay = (i * 18) + 'ms';
+		bars.appendChild(d);
+	});
+
+	/* ---------- Count-up and reveal on scroll ---------- */
+	function countUp(el) {
+		var end = parseInt(el.getAttribute('data-count'), 10);
+		var suffix = el.getAttribute('data-suffix') || '';
+		if (reduceMotion) { return; }
+		var start = performance.now();
+		(function tick(now) {
+			var p = Math.min(1, (now - start) / 1100);
+			el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))).toLocaleString('en-US') + suffix;
+			if (p < 1) { requestAnimationFrame(tick); }
+		})(start);
+	}
+
+	var revealEls = document.querySelectorAll('.reveal');
+	if ('IntersectionObserver' in window) {
+		var io = new IntersectionObserver(function (entries) {
+			entries.forEach(function (entry) {
+				if (!entry.isIntersecting) { return; }
+				entry.target.classList.add('in');
+				Array.prototype.forEach.call(entry.target.querySelectorAll('[data-count]'), countUp);
+				io.unobserve(entry.target);
+			});
+		}, { threshold: 0.12 });
+		Array.prototype.forEach.call(revealEls, function (el) { io.observe(el); });
+	} else {
+		Array.prototype.forEach.call(revealEls, function (el) { el.classList.add('in'); });
+	}
+})();
+</script>
 </body>
 </html>
